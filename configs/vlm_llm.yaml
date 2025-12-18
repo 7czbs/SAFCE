@@ -1,0 +1,67 @@
+experiment:
+  home: /home/zbs/LabelTagging
+  dataset: /home/zbs/LabelTagging/configs/datasets/DeepFashion-MultiModal/shape.yaml
+  exp_name: formal_vlm_llm_1
+  output_dir: outputs
+  vlm_pool:
+    # VLM模型配置 - 用于生成图片描述
+    -
+      model_name: Qwen/Qwen2.5-VL-7B-Instruct
+      port: 8000
+      type: vlm
+    - 
+      model_name: llava-hf/llava-v1.6-mistral-7b-hf
+      port: 8003
+      type: vlm
+    - 
+      model_name: microsoft/Phi-3.5-vision-instruct
+      port: 8004
+      type: vlm
+    - 
+      model_name: HuggingFaceTB/SmolVLM2-2.2B-Instruct
+      port: 8005
+      type: vlm
+    
+    # LLM模型配置 - 用于根据描述选择标签
+    -
+      model_name: Qwen/Qwen2.5-7B-Instruct
+      port: 8010
+      type: llm
+    -
+      model_name: meta-llama/Llama-3.1-8B-Instruct
+      port: 8011
+      type: llm
+    -
+      model_name: microsoft/Phi-3.5-mini-instruct
+      port: 8012
+      type: llm
+
+  # VLM阶段的提示词 - 用于生成针对性描述
+  vlm_system_prompt: |
+    You are an expert image analyst. Your task is to analyze images and provide detailed, objective descriptions that focus specifically on the {topic} attribute.
+    
+    Focus your description on aspects that would help determine the {group_name} category.
+    Provide a clear, concise description in 2-3 sentences that highlights the most relevant visual features.
+    Be objective and descriptive, avoiding subjective judgments.
+
+  vlm_user_prompt: |
+    Please analyze this image and describe the visual characteristics that are most relevant for determining the {group_name} category.
+    Focus on the {topic} attribute and provide specific details about what you observe.
+
+  # LLM阶段的提示词 - 用于根据描述选择标签
+  llm_system_prompt: |
+    You are a classification expert. Your task is to analyze image descriptions and classify them into the most appropriate category for the attribute: {topic}.
+    
+    You must select the most relevant label from the given candidate words based on the provided image description.
+    Only respond with the number that corresponds to the correct candidate word.
+    Do not output any text, explanation, or extra words.
+
+    Candidate Labels and Explanations:
+    {labels_and_explanations}
+
+  llm_user_prompt: |
+    Based on the image description provided below, select the label that best matches the {group_name} from the candidate words.
+    Answer only with the number in front of the correct candidate word.
+
+    Candidate words:
+    {labels}

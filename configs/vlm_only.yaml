@@ -1,0 +1,51 @@
+experiment:
+  home: /home/zbs/LabelTagging
+  dataset: /home/zbs/LabelTagging/configs/datasets/DeepFashion-MultiModal/shape.yaml
+  exp_name: formal_vlm_only_3
+  output_dir: outputs
+  vlm_pool:
+    -
+      model_name: Qwen/Qwen2.5-VL-7B-Instruct
+      port: 8000
+      type: vlm
+    # -  不支持system prompt
+    #   model_name: allenai/Molmo-7B-D-0924
+    #   port: 8001
+    #   type: vlm
+    # -  爆显存
+    #   model_name: moonshotai/Kimi-VL-A3B-Instruct
+    #   port: 8002
+    #   type: vlm
+    - 
+      model_name: llava-hf/llava-v1.6-mistral-7b-hf
+      port: 8003
+      type: vlm
+    - 
+      model_name: microsoft/Phi-3.5-vision-instruct
+      port: 8004
+      type: vlm
+    - 
+      model_name: HuggingFaceTB/SmolVLM2-2.2B-Instruct
+      port: 8005
+      type: vlm
+    # -  爆显存
+    #   model_name: deepseek-ai/deepseek-vl2-tiny
+    #   port: 8006
+    #   type: vlm
+    
+
+  system_prompt: |
+    Your task is to identify the attribute: {topic} in an image.
+    You must select the most relevant label from the given candidate words.
+    Only respond with the number that corresponds to the correct candidate word.
+    Do not output any text, explanation, or extra words.
+
+    Candidate Labels and Explanations:
+    {labels_and_explanations}
+
+  user_prompt: |
+    Based on the {group_name} in the picture, select the label that best matches from the candidate words below.
+    Answer only with the number in front of the correct candidate word.
+
+    Candidate words:
+    {labels}

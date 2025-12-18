@@ -1,0 +1,105 @@
+dataset:
+  name: DeepFashion-MultiModal-Shape
+  annotation_file: /home/zbs/LabelTagging/data/DeepFashion-MultiModal/shape.csv
+  image_src: /home/zbs/data/DeepFashion-MultiModal/images
+  # 标签组
+  groups: 
+    "sleeve length":
+      topic: sleeve length of the clothing
+      candidates: ["sleeveless", "short-sleeve", "medium-sleeve", "long-sleeve", "not long-sleeve", "NA"]
+      explanations:
+        - "sleeveless: No sleeves at all, shoulders and arms fully exposed."
+        - "short-sleeve: Sleeves end above the elbow."
+        - "medium-sleeve: Sleeves end around the elbow or forearm."
+        - "long-sleeve: Sleeves extend to the wrist."
+        - "not long-sleeve: Any sleeve length that is clearly not long-sleeve."
+        - "NA: The sleeve area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    "lower clothing length":
+      topic: lower clothing length of the clothing
+      candidates: ["three-point", "medium short", "three-quarter", "long", "NA"]
+      explanations:
+        - "three-point: Short length, above mid-thigh."
+        - "medium short: Ends around mid-thigh."
+        - "three-quarter: Ends around calf or below the knee."
+        - "long: Full length, reaching the ankles."
+        - "NA: The lower clothing area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    socks:
+      topic: socks of the clothing
+      candidates: ["no", "socks", "leggings", "NA"]
+      explanations:
+        - "no: No socks or leg coverings visible."
+        - "socks: Standard socks worn on the feet."
+        - "leggings: Tight-fitting leg coverings extending beyond socks."
+        - "NA: The leg area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    hat:
+      topic: hat 
+      candidates: ["no", "yes", "NA"]
+      explanations:
+        - "no: No hat is worn."
+        - "yes: A hat is worn."
+        - "NA: The head area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    glasses:
+      topic: glasses 
+      candidates: ["no", "eyeglasses", "sunglasses", "have a glasses in hand or clothes", "NA"]
+      explanations:
+        - "no: No glasses are present."
+        - "eyeglasses: Standard corrective glasses worn on the face."
+        - "sunglasses: Dark tinted glasses for sun protection."
+        - "have a glasses in hand or clothes: Glasses are visible but not worn on the face."
+        - "NA: The eye area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    neckwear:
+      topic: neckwear of the clothing
+      candidates: ["no", "yes", "NA"]
+      explanations:
+        - "no: No neckwear is worn."
+        - "yes: Neckwear such as a scarf, tie, or necklace is present."
+        - "NA: The neck area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    "wrist wearing":
+      topic: wrist wearing 
+      candidates: ["no", "yes", "NA"]
+      explanations:
+        - "no: No wrist accessories are worn."
+        - "yes: Wrist accessories such as a watch or bracelet are present."
+        - "NA: The wrist area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    ring:
+      topic: ring 
+      candidates: ["no", "yes", "NA"]
+      explanations:
+        - "no: No ring is worn."
+        - "yes: A ring is visible on the finger."
+        - "NA: The hand area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    "waist accessories":
+      topic: waist accessories 
+      candidates: ["no", "belt", "have a clothing", "hidden", "NA"]
+      explanations:
+        - "no: No waist accessories are present."
+        - "belt: A belt is worn around the waist."
+        - "have a clothing: A clothing item (e.g., jacket, sweater) is tied around the waist."
+        - "hidden: Waist accessories are present but completely occluded or obscured."
+        - "NA: The waist area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    neckline:
+      topic: neckline of the clothing
+      candidates: ["V-shape", "square", "round", "standing", "lapel","suspenders", "NA"]
+      explanations:
+        - "V-shape: Neckline with a V-shaped cut."
+        - "square: Neckline with a square cut."
+        - "round: Neckline with a rounded cut."
+        - "standing: Neckline with a standing collar."
+        - "lapel: Neckline with a folded lapel."
+        - "suspenders: Straps over the shoulders instead of a conventional neckline."
+        - "NA: The neckline area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    "outer clothing a cardigan":
+      topic: outer clothing a cardigan or not 
+      candidates: ["yes", "no", "NA"]
+      explanations:
+        - "yes: The outer clothing is a cardigan."
+        - "no: The outer clothing is not a cardigan."
+        - "NA: The outer clothing area was not captured at all in the image, and the relevant parts were completely out of the image range."
+    "upper clothing covering navel":
+      topic: upper clothing covering navel 
+      candidates: ["no", "yes", "NA"]
+      explanations:
+        - "no: The upper clothing does not cover the navel."
+        - "yes: The upper clothing covers the navel."
+        - "NA: The navel area was not captured at all in the image, and the relevant parts were completely out of the image range."
+
